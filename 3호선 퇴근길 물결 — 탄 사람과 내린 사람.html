@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3호선 퇴근길 물결 — 탄 사람과 내린 사람</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--stage:#FFFFFF;--route:#D6EEF2;--route2:#BFE3EA;--ink:#14202B;--muted:#586774;--on:#9B00FF;--off:#FF7A00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181F;--stage:#10181F;--route:#1E3A44;--route2:#2A4D5A;--ink:#EDF1F4;--muted:#9CABB8;--on:#B24DFF;--off:#FF9A2E}}
+:root[data-theme="dark"]{--bg:#10181F;--stage:#10181F;--route:#1E3A44;--route2:#2A4D5A;--ink:#EDF1F4;--muted:#9CABB8;--on:#B24DFF;--off:#FF9A2E}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.hero{padding:34px 0 8px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.badge i{width:26px;height:26px;border-radius:50%;background:#EF7C1C;color:#14202B;font-style:normal;font-weight:900;text-align:center;line-height:26px}
+h1{margin:10px 0;font-size:clamp(28px,6vw,44px);line-height:1.2;font-weight:900}
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+svg{display:block;min-width:760px;width:100%;height:auto}
+text{fill:var(--ink);font-family:inherit}.mu{fill:var(--muted)}
+  .bb .hv,.bb .lb{opacity:0;transition:opacity .12s}.bb:hover .hv,.bb:hover .lb{opacity:1}.lb{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;margin:6px 0 14px;align-items:center}.legend span{display:inline-flex;align-items:center;gap:7px}.ln{display:inline-block;width:30px;height:0}.dt{display:inline-block;border-radius:50%;background:var(--ink);opacity:.45}
+.sum h2{font-size:24px;margin:34px 0 8px}.sum h3{font-size:18px;margin:26px 0 10px}.big{font-size:17px;max-width:46em;margin:0 0 10px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:720px){.cards{grid-template-columns:1fr}}
+.col h4{margin:0 0 8px;font-size:16px;padding-bottom:6px}.card{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;background:var(--stage)}.card b{font-size:16px}.card span{display:block;font-size:14px;color:var(--muted)}
+.note2{font-size:13px;color:var(--muted);max-width:60em}
+details{margin:20px 0 44px;font-size:13px;color:var(--muted)}summary{cursor:pointer;color:var(--ink);font-weight:500}details p{margin:8px 0 0;max-width:62em}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+<span class="badge"><i>3</i>수도권 전철 3호선 · 월·화·수 저녁 6~7시</span>
+<h1>3호선 퇴근길</h1>
+</header>
+<div class="legend"><span><i class="ln" style="border-top:5px solid var(--off)"></i>주황 실선 = 내린 사람</span><span><i class="ln" style="border-top:4px dashed var(--on)"></i>보라 점선 = 탄 사람</span><span>선이 하늘색 선로에서 멀수록 많음, 가까울수록 적음 (점선 눈금 = 4,000명 간격)</span><span>숫자는 100명 단위</span></div>
+<div class="sc"><svg id="svg" role="img" aria-label="3호선 대화에서 오금까지 역마다 탄 사람과 내린 사람의 많고 적음을 물결 모양 선과 원으로 그린 그림"></svg></div>
+<section class="sum"><h2>종합 정리</h2>
+<p class="big" id="sumtxt"></p>
+<div class="sc"><svg id="svg2" style="min-width:720px" role="img" aria-label="가장 많이 내린 역 3곳과 가장 많이 탄 역 3곳"></svg></div>
+</section>
+<details><summary>데이터 출처와 계산 방법</summary>
+<p>시간은 18:00~18:59(18시~19시 구간)이고, 선의 높이는 월·화·수 하루 평균 사람 수이고 화면의 숫자는 100명 단위로 반올림한 값이며, 역과 역 사이는 직선으로 이었고 그 사이의 값은 실제 자료가 아닙니다. 지축~오금 34개 역은 서울교통공사 역별 일별 시간대별 승하차인원(2025년)에서 공휴일처럼 평소의 80% 미만인 날을 빼고 요일별 중앙값을 낸 실측값입니다. 충무로는 4호선으로 집계된 값입니다.</p>
+<p>대화~삼송 10개 역은 요일별 자료가 없어서, 한국철도공사 2026년 9월 18시 승하차 합계를 서울 열린데이터광장 일별 승하차(2026년 10월 4일~11월 12일)의 요일 비중으로 나눈 배분값입니다. 서울 구간은 2025년, 일산선은 2026년이라 기간이 다릅니다. 환승 승객은 승차·하차로 잡히지 않아 환승역의 실제 이용객은 더 많을 수 있고, 전체 탄 인원과 내린 인원도 서로 같지 않습니다.</p>
+</details>
+</main>
+<script>
+(function(){
+var NAMES=["대화", "주엽", "정발산", "마두", "백석", "대곡", "화정", "원당", "원흥", "삼송", "지축", "구파발", "연신내", "불광", "녹번", "홍제", "무악재", "독립문", "경복궁", "안국", "종로3가", "을지로3가", "충무로", "동대입구", "약수", "금호", "옥수", "압구정", "신사", "잠원", "고속터미널", "교대", "남부터미널", "양재", "매봉", "도곡", "대치", "학여울", "대청", "일원", "수서", "가락시장", "경찰병원", "오금"];
+var BOARD=[[564, 559, 574], [474, 476, 483], [666, 703, 767], [656, 673, 677], [812, 823, 820], [1584, 1633, 1661], [1054, 1056, 1086], [602, 613, 619], [678, 693, 702], [1206, 1231, 1242], [426, 428, 438], [1062, 1108, 1104], [2006, 2006, 2062], [1114, 1160, 1190], [709, 728, 764], [1042, 1052, 1064], [261, 269, 282], [643, 670, 674], [4894, 4678, 4993], [5212, 5187, 5312], [2266, 2269, 2266], [3212, 3147, 3140], [7456, 7314, 7266], [1770, 1798, 1780], [1250, 1242, 1254], [423, 424, 440], [647, 669, 678], [5516, 5638, 5374], [5388, 5436, 5280], [410, 438, 421], [4230, 4431, 4464], [3224, 3226, 3205], [5896, 5998, 5885], [8674, 8752, 8588], [2868, 2780, 2800], [818, 821, 800], [1148, 1146, 1158], [294, 300, 295], [1188, 1216, 1180], [845, 852, 818], [2172, 2210, 2204], [1148, 1156, 1146], [864, 856, 846], [492, 488, 502]];
+var ALIGHT=[[892, 920, 944], [936, 950, 961], [597, 657, 689], [763, 770, 787], [1014, 1031, 1022], [1027, 1046, 1073], [2067, 2080, 2135], [1520, 1555, 1557], [1453, 1469, 1480], [2652, 2691, 2723], [1345, 1370, 1368], [3274, 3198, 3276], [5542, 5550, 5548], [2549, 2528, 2572], [2762, 2686, 2710], [2736, 2692, 2708], [736, 730, 718], [722, 733, 756], [1177, 1338, 1433], [861, 994, 1122], [590, 665, 718], [731, 816, 920], [1763, 1917, 2050], [795, 843, 872], [1696, 1711, 1772], [1332, 1303, 1296], [1470, 1468, 1450], [2074, 2290, 2378], [2060, 2312, 2316], [714, 722, 702], [3547, 3690, 3864], [780, 838, 839], [2098, 2431, 2480], [3029, 3150, 3242], [1012, 1028, 1070], [573, 571, 570], [1426, 1484, 1386], [205, 206, 215], [1312, 1332, 1310], [1001, 972, 987], [2054, 2018, 2030], [1084, 1088, 1100], [983, 963, 978], [1023, 994, 990]];
+
+var N=NAMES.length,NS='http://www.w3.org/2000/svg';
+function el(t,a,p,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;if(p)p.appendChild(e);return e}
+function fmt(n){return Math.round(n).toLocaleString('ko-KR')}
+function r100(v){return Math.round(v/100)*100}
+function avg(a){return (a[0]+a[1]+a[2])/3}
+var B=BOARD.map(avg),A=ALIGHT.map(avg);
+function mono(y){var n=y.length,d=[],m=[],k;for(k=0;k<n-1;k++)d.push(y[k+1]-y[k]);m[0]=d[0];m[n-1]=d[n-2];for(k=1;k<n-1;k++)m[k]=d[k-1]*d[k]<=0?0:(d[k-1]+d[k])/2;
+ for(k=0;k<n-1;k++){if(d[k]===0){m[k]=0;m[k+1]=0}else{var a=m[k]/d[k],b=m[k+1]/d[k],s=a*a+b*b;if(s>9){var t=3/Math.sqrt(s);m[k]=t*a*d[k];m[k+1]=t*b*d[k]}}}
+ return function(u){var k=Math.min(n-2,Math.max(0,Math.floor(u))),t=u-k,t2=t*t,t3=t2*t;return Math.max(0,(2*t3-3*t2+1)*y[k]+(t3-2*t2+t)*m[k]+(-2*t3+3*t2)*y[k+1]+(t3-t2)*m[k+1])}}
+var fA=mono(A),fB=mono(B);
+var W=1000,per=11,cw=80,x0=110,rowH=370,y0=170,H=y0+3*rowH+190,sc=110/8700,BASE=16,mx=8700;
+var svg=document.getElementById('svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);
+function top3(a){return a.map(function(_,i){return i}).sort(function(x,y){return a[y]-a[x]}).slice(0,3)}
+var TA=top3(A),TB=top3(B);
+function person(g,cx,cy,s){el('circle',{cx:cx,cy:cy-s*0.42,r:s*0.2,fill:'#fff'},g);el('path',{d:'M'+(cx-s*0.3)+','+(cy+s*0.5)+' v'+(-s*0.28)+' a'+(s*0.3)+','+(s*0.3)+' 0 0 1 '+(s*0.6)+',0 v'+(s*0.28)+'z',fill:'#fff'},g)}
+function bub(p,x,y,r,col,top,val,above){var lab=(above?'내린 사람 ':'탄 사람 ')+fmt(val)+'명';var g=el('g',{class:'bb'+(top?' show':'')},p),R2=Math.max(r,13);
+ el('circle',{cx:x,cy:y,r:r,fill:col,'fill-opacity':.32,stroke:col,'stroke-width':1.5},g);
+ var h=el('g',{class:'hv'},g);el('circle',{cx:x,cy:y,r:R2,fill:col,'fill-opacity':.92},h);person(h,x,y,R2*1.15);
+ el('text',{x:x,y:above?y-R2-7:y+R2+17,'text-anchor':'middle','font-size':14,'font-weight':900,fill:'var(--ink)',class:'lb'},g,lab);
+ el('circle',{cx:x,cy:y,r:Math.max(r,14),fill:'transparent',style:'cursor:pointer'},g);
+}
+var gc=el('g',{},svg);
+function chev(x,y,rot){el('path',{d:'M-6,-4 L0,3 L6,-4',transform:'translate('+x+','+y+') rotate('+rot+')',fill:'none',stroke:'var(--stage)','stroke-width':2.4,'stroke-linecap':'round','stroke-linejoin':'round'},gc)}
+for(var q=0;q<3;q++){var qy=y0+q*rowH,qe=x0+(per-1)*cw,yg=qy+185,yn=qy+rowH;
+ el('path',{d:'M'+(qe+10)+','+qy+' L'+(qe+40)+','+qy+' Q'+(qe+62)+','+qy+' '+(qe+62)+','+(qy+22)+' L'+(qe+62)+','+(yg-22)+' Q'+(qe+62)+','+yg+' '+(qe+40)+','+yg+' L'+(x0-40)+','+yg+' Q'+(x0-62)+','+yg+' '+(x0-62)+','+(yg+22)+' L'+(x0-62)+','+(yn-22)+' Q'+(x0-62)+','+yn+' '+(x0-40)+','+yn+' L'+(x0-10)+','+yn,fill:'none',stroke:'var(--route)','stroke-width':30,'stroke-linecap':'round','stroke-linejoin':'round'},gc);
+ chev(qe+62,(qy+yg)/2,0);chev(qe+62,(qy+yg)/2+50,0);chev(520,yg,90);chev(400,yg,90);chev(640,yg,90);chev(x0-62,(yg+yn)/2,0);chev(x0-62,(yg+yn)/2-50,0)}
+for(var r=0;r<4;r++){var yc=y0+r*rowH,s0=r*per,e0=Math.min(N-1,s0+per-1),cnt=e0-s0,xe=x0+cnt*cw,gr=el('g',{},svg);
+ for(var c=0;c<=cnt;c++)if(c%2===0)el('rect',{x:x0+c*cw-cw/2,y:yc-150,width:cw,height:318,fill:'var(--route)',opacity:.35},gr);
+ for(var k=0;k<cnt;k++)el('line',{x1:x0+k*cw+10,x2:x0+(k+1)*cw-10,y1:yc,y2:yc,stroke:k%2?'var(--route2)':'var(--route)','stroke-width':30,'stroke-linecap':'round'},gr);
+ if(r>0)el('line',{x1:x0-34,x2:x0-10,y1:yc,y2:yc,stroke:'var(--route)','stroke-width':30,'stroke-linecap':'round'},gr);
+ [4000,8000].forEach(function(v){var up=yc-BASE-v*sc,dn=yc+BASE+v*sc;[up,dn].forEach(function(yy){el('line',{x1:x0-24,x2:xe+24,y1:yy,y2:yy,stroke:'var(--muted)','stroke-width':1,'stroke-dasharray':'3 5',opacity:.35},gr);el('text',{x:xe+28,y:yy+4,'font-size':10.5,class:'mu'},gr,fmt(v))})});
+ function path(arr,sg){var d='',k;for(k=s0;k<=e0;k++){d+=(k>s0?'L':'M')+(x0+(k-s0)*cw)+','+(yc+sg*(BASE+arr[k]*sc)).toFixed(1)}return d}
+ el('path',{d:path(A,-1),fill:'none',stroke:'var(--off)','stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'},gr);
+ el('path',{d:path(B,1),fill:'none',stroke:'var(--on)','stroke-width':4,'stroke-dasharray':'12 8','stroke-linecap':'round','stroke-linejoin':'round'},gr);
+ if(r===0){el('text',{x:8,y:yc-BASE-A[0]*sc-12,'font-size':14,'font-weight':700,fill:'var(--off)'},gr,'내린 사람');el('text',{x:8,y:yc+BASE+B[0]*sc+22,'font-size':14,'font-weight':700,fill:'var(--on)'},gr,'탄 사람')}
+ for(var s=s0;s<=e0;s++){var x=x0+(s-s0)*cw,ya=yc-BASE-A[s]*sc,yb=yc+BASE+B[s]*sc,ra=7,rb=7,ta=TA.indexOf(s)>=0,tb=TB.indexOf(s)>=0;
+  el('line',{x1:x,x2:x,y1:yc-BASE,y2:ya,stroke:'var(--off)','stroke-width':2.5,opacity:.5},gr);el('line',{x1:x,x2:x,y1:yc+BASE,y2:yb,stroke:'var(--on)','stroke-width':2.5,opacity:.5},gr);
+  bub(gr,x,ya,ra,'var(--off)',false,A[s],true);bub(gr,x,yb,rb,'var(--on)',false,B[s],false);
+  var pw=NAMES[s].length*12.6+12;el('rect',{x:x-pw/2,y:yc-12,width:pw,height:24,rx:12,fill:'var(--stage)',stroke:'var(--ink)','stroke-width':1.5},gr);
+  el('text',{x:x,y:yc+4.5,'text-anchor':'middle','font-size':12.5,'font-weight':700},gr,NAMES[s])}}
+
+var s2=document.getElementById('svg2');s2.setAttribute('viewBox','0 0 1000 220');
+var mxv=Math.max(A[TA[0]],B[TB[0]]);
+[['많이 내린 역 TOP 3',TA,A,'var(--off)',20],['많이 탄 역 TOP 3',TB,B,'var(--on)',520]].forEach(function(c){
+ el('text',{x:c[4],y:30,'font-size':20,'font-weight':900,fill:c[3]},s2,c[0]);
+ c[1].forEach(function(i,k){var y=58+k*52,w=c[2][i]/mxv*300;
+  el('text',{x:c[4]+104,y:y+21,'text-anchor':'end','font-size':16,'font-weight':k===0?900:500},s2,NAMES[i]);
+  el('rect',{x:c[4]+116,y:y,width:w,height:30,rx:3,fill:c[3]},s2);
+  el('text',{x:c[4]+116+w+8,y:y+21,'font-size':15,'font-weight':k===0?900:400},s2,fmt(r100(c[2][i]))+'명')})});
+function nm(a){return a.map(function(i){return NAMES[i]}).join('·')}
+document.getElementById('sumtxt').innerHTML='<b style="color:var(--off)">내린 사람</b>이 가장 많은 역은 '+nm(TA)+', <b style="color:var(--on)">탄 사람</b>이 가장 많은 역은 '+nm(TB)+'입니다. 탄 사람이 많은 쪽은 일터, 내린 사람이 많은 쪽은 집일 수 있지만 이 자료만으로 단정하기는 어렵습니다.';
+})();
+</script>
+</body>
+</html>
