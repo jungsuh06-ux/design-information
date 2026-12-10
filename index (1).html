@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3호선 퇴근길 물결 — 탄 사람과 내린 사람</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--stage:#FFFFFF;--route:#BFE3EA;--route2:#9ACFDC;--ink:#0B1620;--muted:#3E4C59;--line:#C9D3DA;--on:#9B00FF;--off:#FF7A00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.hero{padding:34px 0 8px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.badge i{width:26px;height:26px;border-radius:50%;background:#EF7C1C;color:#14202B;font-style:normal;font-weight:900;text-align:center;line-height:26px}
+h1{margin:10px 0;font-size:clamp(28px,6vw,44px);line-height:1.2;font-weight:900}
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+svg{display:block;min-width:760px;width:100%;height:auto}
+text{fill:var(--ink);font-family:inherit}.mu{fill:var(--muted)}
+  .bb .hv,.bb .lb{opacity:0;transition:opacity .12s}.bb:hover .hv,.bb:hover .lb{opacity:1}.lb{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;margin:6px 0 14px;align-items:center}.legend span{display:inline-flex;align-items:center;gap:7px}.ln{display:inline-block;width:30px;height:0}.dt{display:inline-block;border-radius:50%;background:var(--ink);opacity:.45}
+.sum h2{font-size:24px;margin:34px 0 8px}.sum h3{font-size:18px;margin:26px 0 10px}.big{font-size:17px;max-width:46em;margin:0 0 10px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:720px){.cards{grid-template-columns:1fr}}
+.col h4{margin:0 0 8px;font-size:16px;padding-bottom:6px}.card{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;background:var(--stage)}.card b{font-size:16px}.card span{display:block;font-size:14px;color:var(--muted)}
+.note2{font-size:13px;color:var(--muted);max-width:60em}
+details{margin:20px 0 44px;font-size:13px;color:var(--muted)}summary{cursor:pointer;color:var(--ink);font-weight:500}details p{margin:8px 0 0;max-width:62em}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+<span class="badge"><i>3</i>수도권 전철 3호선 · 주중 저녁 6~7시</span>
+<h1>3호선 퇴근길</h1>
+</header>
+<div class="legend"><span><i class="ln" style="border-top:6px solid var(--off)"></i>내린 사람</span><span><i class="ln" style="border-top:5px dashed var(--on)"></i>탄 사람</span></div>
+<div class="sc"><svg id="svg" role="img" aria-label="3호선 대화에서 오금까지 역마다 탄 사람과 내린 사람의 많고 적음을 물결 모양 선과 원으로 그린 그림"></svg></div>
+<section class="sum"><h2>종합 정리</h2>
+<p class="big" id="sumtxt"></p>
+<div class="sc"><svg id="svg2" style="min-width:720px" role="img" aria-label="가장 많이 내린 역 3곳과 가장 많이 탄 역 3곳"></svg></div>
+</section>
+<details><summary>데이터 출처와 계산 방법</summary>
+<p>시간은 18:00~18:59(18시~19시 구간)이고, 선의 높이는 월~금 하루 평균 사람 수이며, 역과 역 사이는 직선으로 이었고 그 사이의 값은 실제 자료가 아닙니다. 지축~오금 34개 역은 서울교통공사 역별 일별 시간대별 승하차인원(2025년)에서 공휴일처럼 평소의 80% 미만인 날을 빼고 요일별(월~금) 중앙값을 구한 뒤 5일을 평균낸 값입니다. 충무로는 4호선으로 집계된 값입니다.</p>
+<p>대화~삼송 10개 역은 요일별 자료가 없어서, 한국철도공사 2026년 9월 18시 승하차 합계를 서울 열린데이터광장 일별 승하차(2026년 10월 3일~11월 11일)의 요일 비중으로 나눈 월~금 배분값을 5일 평균낸 값입니다. 서울 구간은 2025년, 일산선은 2026년이라 기간이 다릅니다. 환승 승객은 승차·하차로 잡히지 않아 환승역의 실제 이용객은 더 많을 수 있고, 전체 탄 인원과 내린 인원도 서로 같지 않습니다.</p>
+</details>
+</main>
+<script>
+(function(){
+var NAMES=["대화", "주엽", "정발산", "마두", "백석", "대곡", "화정", "원당", "원흥", "삼송", "지축", "구파발", "연신내", "불광", "녹번", "홍제", "무악재", "독립문", "경복궁", "안국", "종로3가", "을지로3가", "충무로", "동대입구", "약수", "금호", "옥수", "압구정", "신사", "잠원", "고속터미널", "교대", "남부터미널", "양재", "매봉", "도곡", "대치", "학여울", "대청", "일원", "수서", "가락시장", "경찰병원", "오금"];
+var BOARD=[[563, 559, 574, 576, 594], [474, 476, 483, 472, 487], [661, 703, 767, 699, 765], [657, 674, 679, 658, 678], [813, 824, 821, 824, 859], [1575, 1624, 1652, 1675, 1715], [1055, 1057, 1088, 1062, 1103], [603, 614, 620, 611, 623], [680, 694, 703, 690, 706], [1208, 1232, 1243, 1236, 1280], [426, 428, 438, 451, 494], [1062, 1107, 1104, 1100, 1245], [2006, 2006, 2062, 2048, 2328], [1114, 1160, 1190, 1166, 1260], [709, 728, 764, 746, 905], [1042, 1052, 1064, 1090, 1158], [261, 269, 282, 260, 302], [643, 670, 674, 684, 690], [4894, 4678, 5001, 4954, 4854], [5212, 5187, 5318, 5235, 4832], [2267, 2273, 2266, 2243, 2190], [3212, 3147, 3142, 3059, 3008], [7456, 7314, 7266, 7166, 6778], [1770, 1798, 1793, 1748, 1736], [1250, 1242, 1254, 1255, 1333], [423, 424, 440, 444, 528], [647, 669, 678, 690, 764], [5516, 5638, 5374, 5431, 5613], [5388, 5436, 5282, 5277, 5214], [439, 451, 422, 437, 473], [4291, 4435, 4467, 4662, 5504], [3224, 3226, 3206, 3206, 3189], [5896, 5998, 5886, 5859, 5812], [8674, 8752, 8590, 8466, 8506], [2868, 2780, 2803, 2712, 2798], [818, 821, 802, 802, 809], [1148, 1146, 1158, 1139, 1259], [294, 300, 296, 326, 352], [1188, 1216, 1183, 1194, 1192], [845, 852, 818, 843, 867], [2172, 2210, 2205, 2173, 2381], [1148, 1156, 1147, 1136, 1180], [864, 856, 846, 857, 812], [492, 488, 503, 478, 519]];
+var ALIGHT=[[894, 922, 946, 956, 999], [936, 950, 961, 945, 982], [597, 656, 688, 657, 723], [763, 770, 787, 773, 789], [1014, 1031, 1022, 1029, 1070], [1022, 1040, 1068, 1069, 1109], [2070, 2082, 2137, 2106, 2188], [1521, 1556, 1557, 1550, 1557], [1454, 1469, 1480, 1462, 1456], [2652, 2691, 2723, 2730, 2780], [1345, 1370, 1376, 1334, 1292], [3274, 3198, 3277, 3150, 3141], [5542, 5550, 5548, 5550, 5549], [2549, 2528, 2574, 2522, 2410], [2762, 2686, 2718, 2596, 2519], [2736, 2692, 2710, 2666, 2555], [736, 730, 718, 697, 656], [722, 733, 756, 740, 707], [1259, 1339, 1438, 1468, 1746], [909, 1001, 1125, 1157, 1332], [654, 676, 740, 762, 1024], [771, 822, 920, 960, 1295], [1770, 1918, 2050, 2131, 2442], [910, 909, 928, 1052, 1049], [1696, 1711, 1772, 1735, 1790], [1332, 1303, 1296, 1284, 1250], [1470, 1468, 1451, 1448, 1422], [2075, 2290, 2378, 2421, 2821], [2072, 2312, 2316, 2550, 3177], [714, 722, 702, 691, 683], [3559, 3688, 3864, 4089, 6237], [782, 838, 840, 895, 938], [2108, 2431, 2480, 2539, 2892], [3029, 3150, 3242, 3226, 3595], [1012, 1028, 1073, 1052, 1117], [573, 571, 571, 564, 587], [1426, 1484, 1386, 1422, 1446], [206, 207, 215, 208, 202], [1312, 1332, 1312, 1282, 1289], [1001, 972, 988, 960, 906], [2054, 2018, 2030, 2068, 2374], [1084, 1088, 1100, 1084, 1174], [983, 963, 979, 968, 944], [1023, 994, 992, 964, 918]];
+
+var N=NAMES.length,NS='http://www.w3.org/2000/svg';
+function el(t,a,p,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;if(p)p.appendChild(e);return e}
+function fmt(n){return Math.round(n).toLocaleString('ko-KR')}
+function r100(v){return Math.round(v/100)*100}
+function avg(a){var s=0;for(var i=0;i<a.length;i++)s+=a[i];return s/a.length}
+var B=BOARD.map(avg),A=ALIGHT.map(avg);
+function mono(y){var n=y.length,d=[],m=[],k;for(k=0;k<n-1;k++)d.push(y[k+1]-y[k]);m[0]=d[0];m[n-1]=d[n-2];for(k=1;k<n-1;k++)m[k]=d[k-1]*d[k]<=0?0:(d[k-1]+d[k])/2;
+ for(k=0;k<n-1;k++){if(d[k]===0){m[k]=0;m[k+1]=0}else{var a=m[k]/d[k],b=m[k+1]/d[k],s=a*a+b*b;if(s>9){var t=3/Math.sqrt(s);m[k]=t*a*d[k];m[k+1]=t*b*d[k]}}}
+ return function(u){var k=Math.min(n-2,Math.max(0,Math.floor(u))),t=u-k,t2=t*t,t3=t2*t;return Math.max(0,(2*t3-3*t2+1)*y[k]+(t3-2*t2+t)*m[k]+(-2*t3+3*t2)*y[k+1]+(t3-t2)*m[k+1])}}
+var fA=mono(A),fB=mono(B);
+var W=1000,per=11,cw=80,x0=110,rowH=370,y0=170,H=y0+3*rowH+190,sc=110/8700,BASE=16,mx=8700;
+var svg=document.getElementById('svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);
+function top3(a){return a.map(function(_,i){return i}).sort(function(x,y){return a[y]-a[x]}).slice(0,3)}
+var TA=top3(A),TB=top3(B);
+function person(g,cx,cy,s){el('circle',{cx:cx,cy:cy-s*0.42,r:s*0.2,fill:'#fff'},g);el('path',{d:'M'+(cx-s*0.3)+','+(cy+s*0.5)+' v'+(-s*0.28)+' a'+(s*0.3)+','+(s*0.3)+' 0 0 1 '+(s*0.6)+',0 v'+(s*0.28)+'z',fill:'#fff'},g)}
+function bub(p,x,y,r,col,top,val,above){var lab=(above?'내린 사람 ':'탄 사람 ')+fmt(val)+'명';var g=el('g',{class:'bb'+(top?' show':'')},p),R2=Math.max(r,13);
+ el('circle',{cx:x,cy:y,r:r,fill:col,'fill-opacity':.4,stroke:col,'stroke-width':2},g);
+ var h=el('g',{class:'hv'},g);el('circle',{cx:x,cy:y,r:R2,fill:col,'fill-opacity':.92},h);person(h,x,y,R2*1.15);
+ el('text',{x:x,y:above?y-R2-7:y+R2+17,'text-anchor':'middle','font-size':15,'font-weight':900,fill:'var(--ink)',class:'lb'},g,lab);
+ el('circle',{cx:x,cy:y,r:Math.max(r,14),fill:'transparent',style:'cursor:pointer'},g);
+}
+var gc=el('g',{},svg);
+function chev(x,y,rot){el('path',{d:'M-6,-4 L0,3 L6,-4',transform:'translate('+x+','+y+') rotate('+rot+')',fill:'none',stroke:'var(--stage)','stroke-width':2.4,'stroke-linecap':'round','stroke-linejoin':'round'},gc)}
+for(var q=0;q<3;q++){var qy=y0+q*rowH,qe=x0+(per-1)*cw,yg=qy+185,yn=qy+rowH;
+ el('path',{d:'M'+(qe+10)+','+qy+' L'+(qe+40)+','+qy+' Q'+(qe+62)+','+qy+' '+(qe+62)+','+(qy+22)+' L'+(qe+62)+','+(yg-22)+' Q'+(qe+62)+','+yg+' '+(qe+40)+','+yg+' L'+(x0-40)+','+yg+' Q'+(x0-62)+','+yg+' '+(x0-62)+','+(yg+22)+' L'+(x0-62)+','+(yn-22)+' Q'+(x0-62)+','+yn+' '+(x0-40)+','+yn+' L'+(x0-10)+','+yn,fill:'none',stroke:'var(--route)','stroke-width':30,'stroke-linecap':'round','stroke-linejoin':'round'},gc);
+ chev(qe+62,(qy+yg)/2,0);chev(qe+62,(qy+yg)/2+50,0);chev(520,yg,90);chev(400,yg,90);chev(640,yg,90);chev(x0-62,(yg+yn)/2,0);chev(x0-62,(yg+yn)/2-50,0)}
+for(var r=0;r<4;r++){var yc=y0+r*rowH,s0=r*per,e0=Math.min(N-1,s0+per-1),cnt=e0-s0,xe=x0+cnt*cw,gr=el('g',{},svg);
+ for(var k=0;k<cnt;k++)el('line',{x1:x0+k*cw+10,x2:x0+(k+1)*cw-10,y1:yc,y2:yc,stroke:'var(--route)','stroke-width':30,'stroke-linecap':'round'},gr);
+ if(r>0)el('line',{x1:x0-34,x2:x0-10,y1:yc,y2:yc,stroke:'var(--route)','stroke-width':30,'stroke-linecap':'round'},gr);
+ function path(arr,sg){var d='',k;for(k=s0;k<=e0;k++){d+=(k>s0?'L':'M')+(x0+(k-s0)*cw)+','+(yc+sg*(BASE+arr[k]*sc)).toFixed(1)}return d}
+ el('path',{d:path(A,-1),fill:'none',stroke:'var(--off)','stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round'},gr);
+ el('path',{d:path(B,1),fill:'none',stroke:'var(--on)','stroke-width':5,'stroke-dasharray':'12 8','stroke-linecap':'round','stroke-linejoin':'round'},gr);
+ if(r===0){el('text',{x:8,y:yc-BASE-A[0]*sc-12,'font-size':14,'font-weight':700,fill:'var(--off)'},gr,'내린 사람');el('text',{x:8,y:yc+BASE+B[0]*sc+22,'font-size':14,'font-weight':700,fill:'var(--on)'},gr,'탄 사람')}
+ for(var s=s0;s<=e0;s++){var x=x0+(s-s0)*cw,ya=yc-BASE-A[s]*sc,yb=yc+BASE+B[s]*sc,ra=7,rb=7,ta=TA.indexOf(s)>=0,tb=TB.indexOf(s)>=0;
+  el('line',{x1:x,x2:x,y1:yc-BASE,y2:ya,stroke:'var(--off)','stroke-width':2.5,opacity:.5},gr);el('line',{x1:x,x2:x,y1:yc+BASE,y2:yb,stroke:'var(--on)','stroke-width':2.5,opacity:.5},gr);
+  bub(gr,x,ya,ra,'var(--off)',false,A[s],true);bub(gr,x,yb,rb,'var(--on)',false,B[s],false);
+  var pw=NAMES[s].length*12.6+12;el('rect',{x:x-pw/2,y:yc-12,width:pw,height:24,rx:12,fill:'var(--stage)',stroke:'var(--ink)','stroke-width':1.5},gr);
+  el('text',{x:x,y:yc+4.5,'text-anchor':'middle','font-size':12.5,'font-weight':700},gr,NAMES[s])}}
+
+var s2=document.getElementById('svg2');s2.setAttribute('viewBox','0 0 1000 220');
+var mxv=Math.max(A[TA[0]],B[TB[0]]);
+[['많이 내린 역 TOP 3',TA,A,'var(--off)',20],['많이 탄 역 TOP 3',TB,B,'var(--on)',520]].forEach(function(c){
+ el('text',{x:c[4],y:30,'font-size':20,'font-weight':900,fill:c[3]},s2,c[0]);
+ c[1].forEach(function(i,k){var y=58+k*52,w=c[2][i]/mxv*300;
+  el('text',{x:c[4]+104,y:y+21,'text-anchor':'end','font-size':16,'font-weight':k===0?900:500},s2,NAMES[i]);
+  el('rect',{x:c[4]+116,y:y,width:w,height:30,rx:3,fill:c[3]},s2);
+  el('text',{x:c[4]+116+w+8,y:y+21,'font-size':15,'font-weight':k===0?900:400},s2,fmt(c[2][i])+'명')})});
+function nm(a){return a.map(function(i){return NAMES[i]}).join('·')}
+document.getElementById('sumtxt').innerHTML='<b style="color:var(--off)">내린 사람</b>이 가장 많은 역은 '+nm(TA)+', <b style="color:var(--on)">탄 사람</b>이 가장 많은 역은 '+nm(TB)+'입니다. 탄 사람이 많은 쪽은 일터, 내린 사람이 많은 쪽은 집일 수 있지만 이 자료만으로 단정하기는 어렵습니다.';
+})();
+</script>
+</body>
+</html>
